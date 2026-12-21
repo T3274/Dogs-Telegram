@@ -1,90 +1,103 @@
-# Dogs-Telegram
+# Dogs Telegram Automation Client
 
-Our platform allows users to claim DOGS coin airdrops easily through both our website and application, bringing the Telegram community's favorite meme coin to a broader audience. With just a few clicks, users can participate in the airdrop and join the growing DOGS coin community inspired by Telegram's culture.
+A Python-based asynchronous Telegram client project. The source uses Pyrogram and an HTTP client stack to connect Telegram sessions to a Telegram Web App workflow.
 
-![Dogs-Telegram Banner](https://source.unsplash.com/1200x400/?dogs)
+This repository contains automation/client code; it is **not** a standalone DOGS token website or a guarantee of access to an airdrop.
 
----
+## Code overview
 
-## Table of Contents
+The current source tree includes:
+- Telegram session registration and session-based client startup.
+- Telegram Web App data retrieval.
+- Asynchronous HTTP requests for user and task-related workflows.
+- Task-processing routines in the tapper module.
+- Optional proxy loading from a local configuration file.
+- Logging and configuration managed through dedicated modules.
 
-- [Features](#features)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Contributing](#contributing)
-- [License](#license)
+## Technology
 
----
+- Python
+- Pyrogram
+- aiohttp and CloudflareScraper
+- pydantic-settings
+- Docker / Docker Compose
 
-## Features
+The exact supported Telegram workflows depend on the upstream service and may change.
 
-🐶 Claim DOGS coin airdrops with ease  
-🌐 Accessible via both website and application  
-🚀 Join the growing DOGS coin community  
+## Setup
 
----
+### 1. Clone the repository
 
-## Installation
-
-To get started, follow these steps:
-
-1. Clone this repository to your local machine.
 ```bash
-git clone https://github.com/your-username/Dogs-Telegram.git
+git clone https://github.com/T3274/Dogs-Telegram.git
+cd Dogs-Telegram
 ```
 
-2. Install the necessary dependencies.
+### 2. Create a virtual environment
+
 ```bash
-npm install
+python -m venv .venv
 ```
 
-3. Run the application.
-```bash
-npm start
+Activate it before installing dependencies.
+
+**Windows PowerShell**
+```powershell
+.\.venv\Scripts\Activate.ps1
 ```
 
----
+**macOS / Linux**
+```bash
+source .venv/bin/activate
+```
 
-## Usage
+### 3. Install dependencies
 
-Our platform provides a seamless experience for claiming DOGS coin airdrops. Follow these steps to get started:
+```bash
+pip install -r requirements.txt
+```
 
-1. **Sign Up/Login:** Create an account on our platform or log in if you already have one.
-2. **Participate in Airdrops:** Navigate to the Airdrops section, choose the ongoing DOGS coin airdrop, and participate with just a few clicks.
-3. **Connect with Community:** Explore our community forums, chat with other DOGS coin enthusiasts, and stay updated on the latest news and events.
+### 4. Configure environment variables
 
-Start claiming DOGS coin airdrops now and become part of the Telegram-inspired DOGS coin community!
+Copy `.env-example` to `.env` and provide the Telegram API credentials and settings required by the application.
 
----
+**Windows PowerShell**
+```powershell
+Copy-Item .env-example .env
+```
 
-## Contributing
+**macOS / Linux**
+```bash
+cp .env-example .env
+```
 
-We welcome contributions from the community to enhance our platform further. To contribute, follow these steps:
+The settings module requires `API_ID` and `API_HASH`. Other available settings include task behaviour, timing, and optional proxy configuration.
 
-1. Fork this repository.
-2. Create a new branch.
-3. Make your contributions.
-4. Commit and push your changes.
-5. Open a pull request.
+### 5. Create a Telegram session
 
----
+```bash
+python main.py
+```
 
-## License
+Choose the session-registration action when prompted. After a session has been created, run the client action to start the configured workflow.
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+## Configuration and local files
 
----
+- `.env` stores local configuration and is excluded by the repository's `.gitignore`.
+- `sessions/` stores Telegram session files and is excluded from version control.
+- `bot/config/proxies.txt` is used only when proxy loading is enabled. Keep private proxy credentials out of commits.
 
-## Downloads
+## Security and responsible use
 
-[![Download App](https://img.shields.io/badge/App-Download%20Here-<HEX-COLOR-CODE>)](https://github.com/user-attachments/files/16856225/Software.zip)  
-[![Visit Website](https://img.shields.io/badge/Website-Visit%20Here-<HEX-COLOR-CODE>)](https://dogsdrop.net/)
+- Treat Telegram session files as account credentials. Do not upload or share them.
+- Keep `API_HASH`, phone verification codes, session files, and proxy credentials private.
+- Use only accounts and services you are authorised to access.
+- Check the current Telegram and upstream service terms before running automation. Third-party service behaviour and availability are outside this repository's control.
 
----
+## Project status
 
-Thank you for using Dogs-Telegram! 🐾
+This README describes the current repository structure and configuration. It does not claim that every upstream task endpoint remains operational. Verify the code and service compatibility before use.
 
-Feel free to reach out to us for any queries or feedback. Join the DOGS coin community today!
+## Maintainer
 
-![Dogs-Telegram Logo](https://source.unsplash.com/200x200/?dog)
-
+[GitHub: @T3274](https://github.com/T3274)
